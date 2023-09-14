@@ -1,0 +1,27 @@
+Welcome to the acme-dns wiki!
+
+= Installation =
+
+<pre>
+$ docker pull joohoi/acme-dns
+$ mkdir data
+$ mkdir config
+$ wget https://raw.githubusercontent.com/joohoi/acme-dns/master/config.cfg -O config/config.cfg
+</pre>
+
+= Running acme-dns =
+
+<pre>
+$ docker run --rm --name acmedns               \
+ -p 53:53                                      \
+ -p 53:53/udp                                  \
+ -p 443:443                                    \
+ -v /path/to/your/config:/etc/acme-dns:ro      \
+ -v /path/to/your/data:/var/lib/acme-dns       \
+ -d joohoi/acme-dns
+</pre>
+
+= See Also =
+
+* [https://github.com/dogtagpki/pki/wiki/ACME-Responder ACME Responder]
+* [https://www.dogtagpki.org/wiki/Docker Docker]
